@@ -4,7 +4,11 @@
 
 例如，把两块生牛肉放进配料盆左槽，两片卷心菜叶放进右槽，拿木棍点盆就能穿一根牛肉串。烤好后在砧板上撒胡椒粉，再和面包、卷心菜叶合成卷饼，成品会继承胡椒的快速食用效果。
 
-手持普通烧烤架，站立或潜行右键农夫乐事炉灶的顶面。上方一格要留空，放好后仍由炉灶供热。点燃的普通营火则会和架子合成自带火的烧烤架。[炉灶放置说明与实机复测](docs/ARCHITECTURE.md#炉灶放置问题)
+手持普通烧烤架，站立或潜行右键农夫乐事炉灶的顶面。上方一格要留空，放好后仍由炉灶供热。点燃的普通营火则会和架子合成自带火的烧烤架。[炉灶放置说明](docs/ARCHITECTURE.md#炉灶放置问题)
+
+## 2026-12-27 修复与验收
+
+**烧烤乐事 1.0.2 已通过离线联装测试和实机测试。** 本轮修复了炉灶顶面放置、烤制时的烟雾与滋滋声、潜行使用砧板调味，以及合成时料理和返还物的叠放问题。改动仅涉及烧烤乐事，农夫乐事主包保持不变。详见[修复提交与验收记录](docs/TESTING.md#2026-12-27-验收记录)。
 
 ## 工程结构
 
@@ -25,7 +29,7 @@
 
 - 仓库根目录运行 `py -3 tools/run_tests.py --static` 检查包体。完整离线测试运行 `py -3 tools/run_tests.py`，另需 Python 2.7，可用 `FD_PY2` 指定其可执行文件。
 - 默认在同级目录查找 `arrisFarmersDelight` 和 `netease-diegesis`，也可以用 `BD_FD_DIR` 和 `BD_DIEGESIS_DIR` 指向相应仓库根目录。单跑 `py -3 tools/run_tests.py core` 只需农夫乐事。
-- [实机清单](docs/TESTING.md)包含六组领料命令、操作与预期。测试函数在 [tests/fdqa](tests/fdqa)，复制到行为包的 `functions/fdqa/` 后完整重启。建议从 `/function fdqa/table` 开始。离线测试使用模拟引擎，实机效果需另行确认。
+- [实机复测清单](docs/TESTING.md#复测准备)包含六组领料命令、操作与预期。测试函数在 [tests/fdqa](tests/fdqa)，复制到行为包的 `functions/fdqa/` 后完整重启。建议从 `/function fdqa/table` 开始。
 - [模块与联动说明](docs/ARCHITECTURE.md) · [开发约定](AGENTS.md)
 
 ## 发版
