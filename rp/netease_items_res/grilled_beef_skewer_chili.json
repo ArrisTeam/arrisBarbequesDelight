@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:grilled_beef_skewer_chili"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:grilled_beef_skewer_chili",
+                                               "register_to_create_menu":  false
+                                           }
+                       }
+}

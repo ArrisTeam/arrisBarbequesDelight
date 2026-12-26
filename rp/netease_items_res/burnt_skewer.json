@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:burnt_skewer"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:burnt_skewer",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

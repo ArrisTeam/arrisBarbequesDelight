@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:raw_potato_skewer"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:raw_potato_skewer",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

@@ -1,0 +1,18 @@
+{
+    "resource_pack_name":  "vanilla",
+    "texture_data":  {
+                         "barbequesdelight:grill_side":  {
+                                                             "textures":  "textures/blocks/grill_side"
+                                                         },
+                         "barbequesdelight:grill_top":  {
+                                                            "textures":  "textures/blocks/grill_top"
+                                                        },
+                         "barbequesdelight:crate_bottom":  {
+                                                              "textures":  "textures/blocks/barbequesdelight_crate_bottom"
+                                                          },
+                         "barbequesdelight:stripped_oak_log":  {
+                                                                   "textures":  "textures/blocks/stripped_oak_log"
+                                                               }
+                     },
+    "texture_name":  "atlas.terrain"
+}

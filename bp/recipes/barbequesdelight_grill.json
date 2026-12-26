@@ -1,0 +1,36 @@
+{
+    "format_version":  "1.12",
+    "minecraft:recipe_shaped":  {
+                                    "description":  {
+                                                        "identifier":  "barbequesdelight:grill"
+                                                    },
+                                    "key":  {
+                                                "C":  {
+                                                          "item":  "minecraft:iron_trapdoor"
+                                                      },
+                                                "I":  {
+                                                          "item":  "minecraft:iron_ingot"
+                                                      }
+                                            },
+                                    "pattern":  [
+                                                    "ICI",
+                                                    "I I",
+                                                    "I I"
+                                                ],
+                                    "result":  {
+                                                   "count":  1,
+                                                   "item":  "barbequesdelight:grill"
+                                               },
+                                    "tags":  [
+                                                 "crafting_table"
+                                             ],
+                                    "unlock":  [
+                                                   {
+                                                       "item":  "minecraft:iron_ingot"
+                                                   },
+                                                   {
+                                                       "item":  "minecraft:iron_trapdoor"
+                                                   }
+                                               ]
+                                }
+}

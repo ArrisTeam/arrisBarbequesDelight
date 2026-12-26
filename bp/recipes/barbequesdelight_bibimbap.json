@@ -1,0 +1,40 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "barbequesdelight:bibimbap"
+        },
+        "ingredients": [
+            {
+                "item": "arris:cooked_rice"
+            },
+            {
+                "item": "arris:onion"
+            },
+            {
+                "item": "minecraft:carrot"
+            },
+            {
+                "tag": "barbequesdelight:grilled_skewers"
+            },
+            {
+                "tag": "barbequesdelight:grilled_skewers"
+            },
+            {
+                "tag": "barbequesdelight:grilled_skewers"
+            }
+        ],
+        "result": {
+            "count": 1,
+            "item": "barbequesdelight:bibimbap"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": [
+            {
+                "item": "arris:cooked_rice"
+            }
+        ]
+    }
+}

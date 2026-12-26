@@ -1,0 +1,38 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:food":  {
+                                                                     "can_always_eat":  true,
+                                                                     "effects":  [
+                                                                                     {
+                                                                                         "amplifier":  1,
+                                                                                         "chance":  1,
+                                                                                         "duration":  10,
+                                                                                         "name":  "poison"
+                                                                                     },
+                                                                                     {
+                                                                                         "amplifier":  1,
+                                                                                         "chance":  1,
+                                                                                         "duration":  10,
+                                                                                         "name":  "nausea"
+                                                                                     }
+                                                                                 ],
+                                                                     "nutrition":  4,
+                                                                     "saturation_modifier":  0.2,
+                                                                     "using_converts_to":  "minecraft:stick"
+                                                                 },
+                                              "minecraft:hand_equipped":  true,
+                                              "minecraft:max_stack_size":  64,
+                                              "minecraft:use_duration":  32,
+                                              "netease:customtips":  {
+                                                                         "value":  "§2中毒 II (00:10)\n§5反胃 II (00:10)"
+                                                                     }
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:burnt_skewer",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

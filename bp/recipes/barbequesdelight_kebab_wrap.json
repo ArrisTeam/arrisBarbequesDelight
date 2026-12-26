@@ -1,0 +1,31 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "barbequesdelight:kebab_wrap"
+        },
+        "ingredients": [
+            {
+                "item": "minecraft:bread"
+            },
+            {
+                "tag": "barbequesdelight:grilled_skewers"
+            },
+            {
+                "item": "arris:cabbage_leaf"
+            }
+        ],
+        "result": {
+            "count": 1,
+            "item": "barbequesdelight:kebab_wrap"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": [
+            {
+                "item": "minecraft:bread"
+            }
+        ]
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:grilled_chicken_skewer_pepper"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:grilled_chicken_skewer_pepper",
+                                               "register_to_create_menu":  false
+                                           }
+                       }
+}

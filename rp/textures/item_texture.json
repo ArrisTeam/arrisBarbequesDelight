@@ -1,0 +1,183 @@
+{
+    "resource_pack_name":  "vanilla",
+    "texture_data":  {
+                         "barbequesdelight:raw_cod_skewer":  {
+                                                                 "textures":  "textures/items/raw_cod_skewer"
+                                                             },
+                         "barbequesdelight:grilled_cod_skewer":  {
+                                                                     "textures":  "textures/items/grilled_cod_skewer"
+                                                                 },
+                         "barbequesdelight:raw_salmon_skewer":  {
+                                                                    "textures":  "textures/items/raw_salmon_skewer"
+                                                                },
+                         "barbequesdelight:grilled_salmon_skewer":  {
+                                                                        "textures":  "textures/items/grilled_salmon_skewer"
+                                                                    },
+                         "barbequesdelight:raw_chicken_skewer":  {
+                                                                     "textures":  "textures/items/raw_chicken_skewer"
+                                                                 },
+                         "barbequesdelight:grilled_chicken_skewer":  {
+                                                                         "textures":  "textures/items/grilled_chicken_skewer"
+                                                                     },
+                         "barbequesdelight:raw_mushroom_skewer":  {
+                                                                      "textures":  "textures/items/raw_mushroom_skewer"
+                                                                  },
+                         "barbequesdelight:grilled_mushroom_skewer":  {
+                                                                          "textures":  "textures/items/grilled_mushroom_skewer"
+                                                                      },
+                         "barbequesdelight:raw_beef_skewer":  {
+                                                                  "textures":  "textures/items/raw_beef_skewer"
+                                                              },
+                         "barbequesdelight:grilled_beef_skewer":  {
+                                                                      "textures":  "textures/items/grilled_beef_skewer"
+                                                                  },
+                         "barbequesdelight:raw_lamb_skewer":  {
+                                                                  "textures":  "textures/items/raw_lamb_skewer"
+                                                              },
+                         "barbequesdelight:grilled_lamb_skewer":  {
+                                                                      "textures":  "textures/items/grilled_lamb_skewer"
+                                                                  },
+                         "barbequesdelight:raw_rabbit_skewer":  {
+                                                                    "textures":  "textures/items/raw_rabbit_skewer"
+                                                                },
+                         "barbequesdelight:grilled_rabbit_skewer":  {
+                                                                        "textures":  "textures/items/grilled_rabbit_skewer"
+                                                                    },
+                         "barbequesdelight:raw_pork_sausage_skewer":  {
+                                                                          "textures":  "textures/items/raw_pork_sausage_skewer"
+                                                                      },
+                         "barbequesdelight:grilled_pork_sausage_skewer":  {
+                                                                              "textures":  "textures/items/grilled_pork_sausage_skewer"
+                                                                          },
+                         "barbequesdelight:raw_potato_skewer":  {
+                                                                    "textures":  "textures/items/raw_potato_skewer"
+                                                                },
+                         "barbequesdelight:grilled_potato_skewer":  {
+                                                                        "textures":  "textures/items/grilled_potato_skewer"
+                                                                    },
+                         "barbequesdelight:raw_vegetable_skewer":  {
+                                                                       "textures":  "textures/items/raw_vegetable_skewer"
+                                                                   },
+                         "barbequesdelight:grilled_vegetable_skewer":  {
+                                                                           "textures":  "textures/items/grilled_vegetable_skewer"
+                                                                       },
+                         "barbequesdelight:burnt_skewer":  {
+                                                               "textures":  "textures/items/burnt_skewer"
+                                                           },
+                         "barbequesdelight:cumin_powder":  {
+                                                               "textures":  "textures/items/cumin_powder"
+                                                           },
+                         "barbequesdelight:pepper_powder":  {
+                                                                "textures":  "textures/items/pepper_powder"
+                                                            },
+                         "barbequesdelight:chili_powder":  {
+                                                               "textures":  "textures/items/chili_powder"
+                                                           },
+                         "barbequesdelight:honey_mustard_sauce":  {
+                                                                      "textures":  "textures/items/honey_mustard_sauce"
+                                                                  },
+                         "barbequesdelight:buffalo_sauce":  {
+                                                                "textures":  "textures/items/buffalo_sauce"
+                                                            },
+                         "barbequesdelight:barbeque_sauce":  {
+                                                                 "textures":  "textures/items/barbeque_sauce"
+                                                             },
+                         "barbequesdelight:kebab_wrap":  {
+                                                             "textures":  "textures/items/kebab_wrap"
+                                                         },
+                         "barbequesdelight:kebab_sandwich":  {
+                                                                 "textures":  "textures/items/kebab_sandwich"
+                                                             },
+                         "barbequesdelight:bibimbap":  {
+                                                           "textures":  "textures/items/bibimbap"
+                                                       },
+                         "barbequesdelight:grilled_cod_skewer_pepper":  {
+                                                                            "textures":  "textures/items/grilled_cod_skewer"
+                                                                        },
+                         "barbequesdelight:grilled_cod_skewer_chili":  {
+                                                                           "textures":  "textures/items/grilled_cod_skewer"
+                                                                       },
+                         "barbequesdelight:grilled_salmon_skewer_pepper":  {
+                                                                               "textures":  "textures/items/grilled_salmon_skewer"
+                                                                           },
+                         "barbequesdelight:grilled_salmon_skewer_chili":  {
+                                                                              "textures":  "textures/items/grilled_salmon_skewer"
+                                                                          },
+                         "barbequesdelight:grilled_chicken_skewer_pepper":  {
+                                                                                "textures":  "textures/items/grilled_chicken_skewer"
+                                                                            },
+                         "barbequesdelight:grilled_chicken_skewer_chili":  {
+                                                                               "textures":  "textures/items/grilled_chicken_skewer"
+                                                                           },
+                         "barbequesdelight:grilled_mushroom_skewer_pepper":  {
+                                                                                 "textures":  "textures/items/grilled_mushroom_skewer"
+                                                                             },
+                         "barbequesdelight:grilled_mushroom_skewer_chili":  {
+                                                                                "textures":  "textures/items/grilled_mushroom_skewer"
+                                                                            },
+                         "barbequesdelight:grilled_beef_skewer_pepper":  {
+                                                                             "textures":  "textures/items/grilled_beef_skewer"
+                                                                         },
+                         "barbequesdelight:grilled_beef_skewer_chili":  {
+                                                                            "textures":  "textures/items/grilled_beef_skewer"
+                                                                        },
+                         "barbequesdelight:grilled_lamb_skewer_pepper":  {
+                                                                             "textures":  "textures/items/grilled_lamb_skewer"
+                                                                         },
+                         "barbequesdelight:grilled_lamb_skewer_chili":  {
+                                                                            "textures":  "textures/items/grilled_lamb_skewer"
+                                                                        },
+                         "barbequesdelight:grilled_rabbit_skewer_pepper":  {
+                                                                               "textures":  "textures/items/grilled_rabbit_skewer"
+                                                                           },
+                         "barbequesdelight:grilled_rabbit_skewer_chili":  {
+                                                                              "textures":  "textures/items/grilled_rabbit_skewer"
+                                                                          },
+                         "barbequesdelight:grilled_pork_sausage_skewer_pepper":  {
+                                                                                     "textures":  "textures/items/grilled_pork_sausage_skewer"
+                                                                                 },
+                         "barbequesdelight:grilled_pork_sausage_skewer_chili":  {
+                                                                                    "textures":  "textures/items/grilled_pork_sausage_skewer"
+                                                                                },
+                         "barbequesdelight:grilled_potato_skewer_pepper":  {
+                                                                               "textures":  "textures/items/grilled_potato_skewer"
+                                                                           },
+                         "barbequesdelight:grilled_potato_skewer_chili":  {
+                                                                              "textures":  "textures/items/grilled_potato_skewer"
+                                                                          },
+                         "barbequesdelight:grilled_vegetable_skewer_pepper":  {
+                                                                                  "textures":  "textures/items/grilled_vegetable_skewer"
+                                                                              },
+                         "barbequesdelight:grilled_vegetable_skewer_chili":  {
+                                                                                 "textures":  "textures/items/grilled_vegetable_skewer"
+                                                                             },
+                         "barbequesdelight:kebab_wrap_fast":  {
+                                                                  "textures":  "textures/items/kebab_wrap"
+                                                              },
+                         "barbequesdelight:kebab_wrap_always":  {
+                                                                    "textures":  "textures/items/kebab_wrap"
+                                                                },
+                         "barbequesdelight:kebab_wrap_fast_always":  {
+                                                                         "textures":  "textures/items/kebab_wrap"
+                                                                     },
+                         "barbequesdelight:kebab_sandwich_fast":  {
+                                                                      "textures":  "textures/items/kebab_sandwich"
+                                                                  },
+                         "barbequesdelight:kebab_sandwich_always":  {
+                                                                        "textures":  "textures/items/kebab_sandwich"
+                                                                    },
+                         "barbequesdelight:kebab_sandwich_fast_always":  {
+                                                                             "textures":  "textures/items/kebab_sandwich"
+                                                                         },
+                         "barbequesdelight:bibimbap_fast":  {
+                                                                "textures":  "textures/items/bibimbap"
+                                                            },
+                         "barbequesdelight:bibimbap_always":  {
+                                                                  "textures":  "textures/items/bibimbap"
+                                                              },
+                         "barbequesdelight:bibimbap_fast_always":  {
+                                                                       "textures":  "textures/items/bibimbap"
+                                                                   }
+                     },
+    "texture_name":  "atlas.items"
+}

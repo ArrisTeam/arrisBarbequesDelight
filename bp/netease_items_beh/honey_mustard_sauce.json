@@ -1,0 +1,17 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:max_damage":  16,
+                                              "minecraft:max_stack_size":  1,
+                                              "netease:customtips":  {
+                                                                         "value":  "§e它让烤串的风味更明显"
+                                                                     }
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:honey_mustard_sauce",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

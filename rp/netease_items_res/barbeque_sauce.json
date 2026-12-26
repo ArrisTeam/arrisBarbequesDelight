@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:barbeque_sauce"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:barbeque_sauce",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

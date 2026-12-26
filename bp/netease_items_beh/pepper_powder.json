@@ -1,0 +1,17 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:max_damage":  64,
+                                              "minecraft:max_stack_size":  1,
+                                              "netease:customtips":  {
+                                                                         "value":  "§7它会使你狼吞虎咽!"
+                                                                     }
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:pepper_powder",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

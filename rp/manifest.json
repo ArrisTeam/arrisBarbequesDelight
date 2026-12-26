@@ -1,0 +1,30 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "烧烤乐事资源包",
+        "description": "烧烤乐事：Java 原版美术资源适配",
+        "uuid": "3bc0d039-c53c-42e3-b899-56526d68e0d7",
+        "version": [
+            1,
+            0,
+            2
+        ],
+        "min_engine_version": [
+            1,
+            21,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "resources",
+            "uuid": "53582813-329d-4839-a26a-2f832d93801b",
+            "version": [
+                1,
+                0,
+                2
+            ],
+            "description": "烧烤乐事：Java 原版美术资源适配"
+        }
+    ]
+}

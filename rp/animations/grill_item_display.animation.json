@@ -1,0 +1,14 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.barbequesdelight.grill_item.flat": {
+      "loop": true,
+      "bones": {
+        "rightitem": {
+          "rotation": [-10, -30, 102.5],
+          "position": [0, -2, -5]
+        }
+      }
+    }
+  }
+}

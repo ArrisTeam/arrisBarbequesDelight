@@ -1,0 +1,26 @@
+{
+    "format_version":  "1.20.10",
+    "minecraft:recipe_shapeless":  {
+                                       "description":  {
+                                                           "identifier":  "barbequesdelight:tray_from_logs_stonecutting"
+                                                       },
+                                       "ingredients":  [
+                                                           {
+                                                               "tag":  "minecraft:logs"
+                                                           }
+                                                       ],
+                                       "priority":  2,
+                                       "result":  {
+                                                      "count":  4,
+                                                      "item":  "barbequesdelight:tray"
+                                                  },
+                                       "tags":  [
+                                                    "stonecutter"
+                                                ],
+                                       "unlock":  [
+                                                      {
+                                                          "tag":  "minecraft:logs"
+                                                      }
+                                                  ]
+                                   }
+}

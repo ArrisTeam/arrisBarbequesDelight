@@ -1,0 +1,10 @@
+{
+    "category":  [
+                     {
+                         "icon":  "textures/ui/barbequesdelight",
+                         "labelText":  "itemCategory.name.barbequesdelight",
+                         "name":  "barbequesdelight",
+                         "sort_by_identifier":  false
+                     }
+                 ]
+}

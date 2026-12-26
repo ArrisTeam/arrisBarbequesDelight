@@ -1,0 +1,30 @@
+{
+  "name": "arrisBarbequesDelight",
+  "packs": [
+    "bp",
+    "rp"
+  ],
+  "versionFile": "barbequesDelightScripts/modMain.py",
+  "vanillaTextures": [
+    "textures/blocks/stripped_oak_log"
+  ],
+  "testFunctions": [
+    "gear",
+    "grill",
+    "skewers",
+    "spice",
+    "sticks",
+    "table"
+  ],
+  "tests": [
+    [
+      "tests/test_core.py"
+    ],
+    [
+      "tests/test_grid.py"
+    ],
+    [
+      "tests/test_exhaustive.py"
+    ]
+  ]
+}

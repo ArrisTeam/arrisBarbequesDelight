@@ -1,0 +1,28 @@
+{
+    "format_version":  "1.1.0",
+    "barbequesdelight:grill":  {
+                                   "netease_model":  "barbequesdelight:grill",
+                                   "sound":  "metal",
+                                   "textures":  "barbequesdelight:grill_side"
+                               },
+    "barbequesdelight:grill_lit":  {
+                                       "netease_model":  "barbequesdelight:grill_with_campfire",
+                                       "sound":  "metal",
+                                       "textures":  "barbequesdelight:grill_side"
+                                   },
+    "barbequesdelight:basin":  {
+                                   "netease_model":  "barbequesdelight:basin",
+                                   "sound":  "wood",
+                                   "textures":  "barbequesdelight:stripped_oak_log"
+                               },
+    "barbequesdelight:tray":  {
+                                  "netease_model":  "barbequesdelight:tray",
+                                  "sound":  "wood",
+                                  "textures":  "barbequesdelight:crate_bottom"
+                              },
+    "barbequesdelight:tray_support":  {
+                                          "netease_model":  "barbequesdelight:tray_support",
+                                          "sound":  "wood",
+                                          "textures":  "barbequesdelight:crate_bottom"
+                                      }
+}

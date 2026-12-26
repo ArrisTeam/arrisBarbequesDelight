@@ -1,0 +1,13 @@
+{
+    "format_version":  "1.10",
+    "minecraft:item":  {
+                           "components":  {
+                                              "minecraft:icon":  "barbequesdelight:raw_pork_sausage_skewer"
+                                          },
+                           "description":  {
+                                               "category":  "barbequesdelight",
+                                               "identifier":  "barbequesdelight:raw_pork_sausage_skewer",
+                                               "register_to_create_menu":  true
+                                           }
+                       }
+}

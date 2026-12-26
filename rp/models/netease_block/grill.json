@@ -1,0 +1,718 @@
+{
+    "format_version":  "1.13.0",
+    "netease:block_geometry":  {
+                                   "bones":  [
+                                                 {
+                                                     "cubes":  [
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -1,
+                                                                                      0,
+                                                                                      0
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    10,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           16,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                -1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          1,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               -1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               1
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -1,
+                                                                                      0,
+                                                                                      15
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    10,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           15,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           15,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          16,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               -1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               1
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -16,
+                                                                                      0,
+                                                                                      15
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    10,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               2,
+                                                                                                               2
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -16,
+                                                                                      0,
+                                                                                      0
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    10,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           15,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           6
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                1,
+                                                                                                                10
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          6
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               10
+                                                                                                           ]
+                                                                                           },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               1
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -16,
+                                                                                      10,
+                                                                                      15
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    16,
+                                                                                    6,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                16,
+                                                                                                                6
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                16,
+                                                                                                                5
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "up":  {
+                                                                                             "texture":  1,
+                                                                                             "uv":  [
+                                                                                                        16,
+                                                                                                        1
+                                                                                                    ],
+                                                                                             "uv_size":  [
+                                                                                                             -16,
+                                                                                                             -1
+                                                                                                         ]
+                                                                                         },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               16,
+                                                                                                               2
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -16,
+                                                                                      10,
+                                                                                      0
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    16,
+                                                                                    6,
+                                                                                    1
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "north":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           16,
+                                                                                                           0
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                -16,
+                                                                                                                6
+                                                                                                            ]
+                                                                                            },
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "south":  {
+                                                                                                "texture":  0,
+                                                                                                "uv":  [
+                                                                                                           0,
+                                                                                                           0
+                                                                                                       ],
+                                                                                                "uv_size":  [
+                                                                                                                16,
+                                                                                                                6
+                                                                                                            ]
+                                                                                            },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "up":  {
+                                                                                             "texture":  1,
+                                                                                             "uv":  [
+                                                                                                        16,
+                                                                                                        1
+                                                                                                    ],
+                                                                                             "uv_size":  [
+                                                                                                             -16,
+                                                                                                             -1
+                                                                                                         ]
+                                                                                         },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               16,
+                                                                                                               1
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -16,
+                                                                                      10,
+                                                                                      1
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    6,
+                                                                                    14
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          1,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               14,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               -14,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "up":  {
+                                                                                             "texture":  1,
+                                                                                             "uv":  [
+                                                                                                        1,
+                                                                                                        15
+                                                                                                    ],
+                                                                                             "uv_size":  [
+                                                                                                             -1,
+                                                                                                             -14
+                                                                                                         ]
+                                                                                         },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               14
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -1,
+                                                                                      10,
+                                                                                      1
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    1,
+                                                                                    6,
+                                                                                    14
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "east":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          15,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               -14,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "west":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          1,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               14,
+                                                                                                               6
+                                                                                                           ]
+                                                                                           },
+                                                                                  "up":  {
+                                                                                             "texture":  1,
+                                                                                             "uv":  [
+                                                                                                        1,
+                                                                                                        14
+                                                                                                    ],
+                                                                                             "uv_size":  [
+                                                                                                             -1,
+                                                                                                             -14
+                                                                                                         ]
+                                                                                         },
+                                                                                  "down":  {
+                                                                                               "texture":  0,
+                                                                                               "uv":  [
+                                                                                                          0,
+                                                                                                          0
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               1,
+                                                                                                               14
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   },
+                                                                   {
+                                                                       "origin":  [
+                                                                                      -15,
+                                                                                      14.99,
+                                                                                      1
+                                                                                  ],
+                                                                       "pivot":  [
+                                                                                     -8,
+                                                                                     0,
+                                                                                     8
+                                                                                 ],
+                                                                       "rotation":  [
+                                                                                        0,
+                                                                                        0,
+                                                                                        0
+                                                                                    ],
+                                                                       "size":  [
+                                                                                    14,
+                                                                                    0.02,
+                                                                                    14
+                                                                                ],
+                                                                       "uv":  {
+                                                                                  "up":  {
+                                                                                             "texture":  1,
+                                                                                             "uv":  [
+                                                                                                        15,
+                                                                                                        15
+                                                                                                    ],
+                                                                                             "uv_size":  [
+                                                                                                             -14,
+                                                                                                             -14
+                                                                                                         ]
+                                                                                         },
+                                                                                  "down":  {
+                                                                                               "texture":  1,
+                                                                                               "uv":  [
+                                                                                                          1,
+                                                                                                          1
+                                                                                                      ],
+                                                                                               "uv_size":  [
+                                                                                                               14,
+                                                                                                               14
+                                                                                                           ]
+                                                                                           }
+                                                                              }
+                                                                   }
+                                                               ],
+                                                     "name":  "bone",
+                                                     "pivot":  [
+                                                                   -8,
+                                                                   0,
+                                                                   8
+                                                               ],
+                                                     "rotation":  [
+                                                                      0,
+                                                                      0,
+                                                                      0
+                                                                  ]
+                                                 }
+                                             ],
+                                   "description":  {
+                                                       "identifier":  "barbequesdelight:grill",
+                                                       "textures":  [
+                                                                        "barbequesdelight:grill_side",
+                                                                        "barbequesdelight:grill_top"
+                                                                    ],
+                                                       "textures_descriptions":  [
+                                                                                     {
+                                                                                         "length":  16,
+                                                                                         "width":  16
+                                                                                     },
+                                                                                     {
+                                                                                         "length":  16,
+                                                                                         "width":  16
+                                                                                     }
+                                                                                 ],
+                                                       "use_ao":  true
+                                                   }
+                               }
+}

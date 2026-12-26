@@ -1,0 +1,40 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "烧烤乐事",
+        "description": "烧烤乐事：农夫乐事附属行为包",
+        "uuid": "195d1a23-cd0b-4f7a-9cd6-4ec5ddfdf66a",
+        "version": [
+            1,
+            0,
+            2
+        ],
+        "min_engine_version": [
+            1,
+            21,
+            0
+        ]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "0a57cc9a-3f11-48d3-8696-857f51862b83",
+            "version": [
+                1,
+                0,
+                2
+            ],
+            "description": "烧烤乐事：农夫乐事附属行为包"
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "3bc0d039-c53c-42e3-b899-56526d68e0d7",
+            "version": [
+                1,
+                0,
+                2
+            ]
+        }
+    ]
+}

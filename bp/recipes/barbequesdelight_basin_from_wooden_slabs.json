@@ -1,0 +1,29 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "barbequesdelight:basin_from_wooden_slabs"
+        },
+        "key": {
+            "S": {
+                "tag": "minecraft:wooden_slabs"
+            }
+        },
+        "pattern": [
+            "S S",
+            " S "
+        ],
+        "result": {
+            "count": 1,
+            "item": "barbequesdelight:basin"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "unlock": [
+            {
+                "tag": "minecraft:wooden_slabs"
+            }
+        ]
+    }
+}
