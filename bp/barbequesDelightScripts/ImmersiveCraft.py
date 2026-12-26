@@ -5,7 +5,7 @@ TableHooks 的公开回调拿到的是拷贝，只能否决或补还物品。站
 同时用于预览、堆叠检查和实际交付。在这里按配方朝向读格子，不改匹配缓存，
 扣料和放入背包仍走站点原有的事务。
 """
-from .Seasoning import COMPOSITE_RECIPES, SKEWERS_KEY, SeasoningLogic
+from .Seasoning import COMPOSITE_RECIPES, SKEWERS_KEY, SeasoningLogic, item_name_of
 
 
 _ROOT = "arrisDiegesisScripts.Vanilla.Server."
@@ -17,7 +17,7 @@ def _product(original, read_cells, binding):
         service = binding.get("service")
         if service is None or not base:
             return base
-        recipe = COMPOSITE_RECIPES.get(base.get("newItemName"))
+        recipe = COMPOSITE_RECIPES.get(item_name_of(base))
         if recipe is None:
             return base
         # 工作台朝向决定串的顺序。Shift 每做一份就写回网格，下一份重新读取。
@@ -33,11 +33,13 @@ def _settlement(original, binding):
     def step(self, playerId, cells, product):
         # 农夫乐事按 JSON 配方的成品名查余留物。只给结算传基础名，
         # 不改交给玩家的变体，也不在这里另发木棍或碗。
-        name = product.get("newItemName") if product else None
+        name = item_name_of(product)
         canonical = SeasoningLogic.canonical_item(name)
         if (binding and name != canonical and canonical in COMPOSITE_RECIPES
                 and (product.get("userData") or {}).get(SKEWERS_KEY)):
             product = dict(product, newItemName=canonical)
+            if "itemName" in product:
+                product["itemName"] = canonical
         return original(self, playerId, cells, product)
     return step
 

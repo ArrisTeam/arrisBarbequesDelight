@@ -10,11 +10,16 @@
 
 ## 从生串到成品
 
+- 服务端优先监听农夫乐事的 `ServerExtensionApiReady`。如果错过广播，等到 `ClientLoadAddonsFinishServerEvent` 再通过公开入口 `getExtensionApi("server")` 接入热源、砧板和木棍返还。同一个接口对象只登记一次。
 - [Config.py](../bp/barbequesDelightScripts/Config.py) 定义穿串、烧烤配方和器具 ID。`Server.py` 中的 `BasinSkeweringService` 核对左右槽与木棍，`GrillRuntime` 跟踪两个槽位，`DisplayService` 负责展示。
 - `HeatSourceProvider` 对内置营火直接供热，普通架优先调用农夫乐事的 `ext.devices.isHeated`，缺少接口时只检查原版热源。调试时分别记录放置、热源判定、进度和翻面。
 - [Seasoning.py](../bp/barbequesDelightScripts/Seasoning.py) 处理调味和组合料理。[Server.py](../bp/barbequesDelightScripts/Server.py) 的 `CuttingBoardSeasoningAdapter` 查询砧板状态，写回依赖农夫乐事 1.0.7 的 `cuttingDict` 字段。升级前置时应复查读写与同一刻切换手持物的情况。
 
+潜行点击砧板时，引擎可能只发物品使用事件。物品使用和方块使用都可以触发调味，共享同一冷却。延迟到主包处理完本次点击后，附属再检查维度、手持调料和板上的烤串，确认没有变化才写回和扣耐久。
+
 ## 普通与沉浸式合成
+
+背包读出的完整物品字典比砧板存储和配方生成的字典多出旧版别名、显示属性和空字段。配料盆、托盘和普通合成共用 `ItemStack.same_item_and_tags` 判断能否叠放。比较时只解开本附属调味、烤串列表和版本字段的 NBT 类型包装，保留已有堆叠的原始数据。其他自定义数据不同时仍须分格。
 
 普通合成由 `CompositeCraftingService` 处理。沉浸式交互前置 1.0.16 下，[ImmersiveCraft.py](../bp/barbequesDelightScripts/ImmersiveCraft.py) 在运行时包装 `TableLogic.product`、`InventoryLogic.product` 和 `GridCraft._step`。工作台按玩家朝向读取，背包按格子顺序读取。每次合成都重新取串，余留物按基础物品 ID 交由农夫乐事结算，避免多发木棍和碗。
 

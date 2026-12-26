@@ -47,6 +47,7 @@ from .Seasoning import (
     SKEWERS_KEY,
     SeasoningLogic,
     SkewerSnapshot,
+    item_name_of,
     serialize_snapshots,
     unwrap_nbt_value,
 )
@@ -57,26 +58,27 @@ BarbequesDelightItemTestLog("server module loaded")
 class ItemStack(object):
     """把网易物品字典收束在一个小对象内，业务层只处理明确的物品语义。"""
 
-    STACK_KEYS = (
-        "newItemName",
-        "newAuxValue",
-        "userData",
-        "enchantData",
-        "modEnchantData",
-        "customTips",
-        "durability",
-    )
+    # 引擎从背包读出的物品带旧版别名、显示属性和空字段。砧板与合成返还物
+    # 通常没有这些字段。只忽略已知的差异，保留自定义数据和放置、破坏限制。
+    NON_TAG_KEYS = frozenset((
+        "count", "newItemName", "newAuxValue", "itemName", "auxValue",
+        "itemId", "showInHand", "isDiggerItem",
+    ))
+    OPTIONAL_KEYS = frozenset((
+        "userData", "enchantData", "modEnchantData", "customTips", "extraId",
+        "canPlaceOn", "canDestroy", "modId", "modItemId", "durability",
+    ))
 
     def __init__(self, item_dict=None):
         self.raw = item_dict if item_dict else None
 
     @property
     def name(self):
-        return self.raw.get("newItemName", "") if self.raw else ""
+        return item_name_of(self.raw)
 
     @property
     def aux(self):
-        return self.raw.get("newAuxValue", 0) if self.raw else 0
+        return self.raw.get("newAuxValue", self.raw.get("auxValue", 0)) if self.raw else 0
 
     @property
     def count(self):
@@ -88,7 +90,7 @@ class ItemStack(object):
             self.raw["count"] = int(value)
 
     def is_empty(self):
-        return not self.raw or not self.name or self.count <= 0
+        return self.name in ("", "minecraft:air") or self.count <= 0
 
     def clone(self, count=None):
         if self.is_empty():
@@ -98,13 +100,28 @@ class ItemStack(object):
             value["count"] = int(count)
         return ItemStack(value)
 
+    def _stack_tags(self):
+        tags = {}
+        for key, value in self.raw.items():
+            if key in self.NON_TAG_KEYS or (key in self.OPTIONAL_KEYS and not value):
+                continue
+            if key in ("enchantData", "modEnchantData") and isinstance(value, (list, tuple)):
+                # 砧板存列表，背包读出来是元组，附魔顺序不影响叠放。
+                value = sorted((tuple(entry) if isinstance(entry, list) else entry
+                                for entry in value), key=repr)
+            elif key == "userData" and isinstance(value, dict):
+                # 只在比较时解开本附属的类型包装，其他 NBT 连同类型一起保留。
+                value = dict(value)
+                for field in (SEASONING_KEY, SKEWERS_KEY, DATA_VERSION_KEY):
+                    if field in value:
+                        value[field] = unwrap_nbt_value(value[field])
+            tags[key] = value
+        return tags
+
     def same_item_and_tags(self, other):
-        if self.is_empty() or other.is_empty():
-            return False
-        for key in (set(self.raw) | set(other.raw)) - set(("count",)):
-            if self.raw.get(key) != other.raw.get(key):
-                return False
-        return True
+        return (not self.is_empty() and not other.is_empty() and
+                self.name == other.name and self.aux == other.aux and
+                self._stack_tags() == other._stack_tags())
 
     def take(self, amount):
         """从当前堆叠取走指定数量，并返回一份独立物品字典。"""
@@ -119,6 +136,10 @@ class ItemStack(object):
         if self.raw:
             self.raw["newItemName"] = item_name
             self.raw["newAuxValue"] = 0
+            if "itemName" in self.raw:
+                self.raw["itemName"] = item_name
+            if "auxValue" in self.raw:
+                self.raw["auxValue"] = 0
 
     def seasoning(self):
         if self.is_empty():
@@ -216,8 +237,7 @@ class PlayerSlotTransaction(object):
         left, right = ItemStack(first), ItemStack(second)
         if left.is_empty() or right.is_empty():
             return left.is_empty() and right.is_empty()
-        return (left.count == right.count and
-                unwrap_nbt_value(left.raw) == unwrap_nbt_value(right.raw))
+        return left.count == right.count and left.same_item_and_tags(right)
 
     def reserve_outputs(self, outputs):
         originals = dict((slot, self.read("inventory", slot)) for slot in range(36))
@@ -670,32 +690,6 @@ class GrillState(object):
     def save(self):
         self.block_entity_data[self.KEY] = self.raw
 
-
-class HitCache(object):
-    """缓存物品点击时的命中点，供随后到达的方块使用事件消费。"""
-
-    def __init__(self):
-        self._hits = {}
-
-    def remember(
-            self,
-            player_id,
-            dimension,
-            pos,
-            click,
-            face):
-        self._hits[player_id] = (
-            dimension,
-            pos,
-            click,
-            face,
-        )
-
-    def take(self, player_id, dimension, pos):
-        value = self._hits.pop(player_id, None)
-        if value and value[0] == dimension and value[1] == pos:
-            return value
-        return None
 
 class DisplayService(object):
     """使用本附属的 item_display，分别还原烤架与储物方块的展示规则。"""
@@ -1872,11 +1866,11 @@ class CuttingBoardSeasoningAdapter(object):
         self.seasoning_service = seasoning_service
         self.view = None
 
-    def interact(self, player_id, dimension, pos, hit):
-        if self.view is None:
+    def interact(self, player_id, dimension, pos, hit, used_item=None):
+        if self.view is None or player_id is None or dimension is None or None in pos:
             return
         hand = PlayerInventory(player_id).carried()
-        if hand.name not in SEASONING_BY_ITEM:
+        if hand.name not in SEASONING_BY_ITEM or (used_item and used_item != hand.name):
             return
         board = self.view(pos, dimension)
         if not board or board.get("block") != self.BLOCK_NAME or board.get("carved"):
@@ -2252,7 +2246,6 @@ class BarbequesDelightBlockService(object):
     STOVES = frozenset(("arris:stove", "arris:stove_extinguish"))
 
     def __init__(self):
-        self.hits = HitCache()
         self.displays = DisplayService()
         self.variants = VariantService()
         self.heat_sources = HeatSourceProvider()
@@ -2290,6 +2283,18 @@ class BarbequesDelightBlockService(object):
         self.extension = ext
         self.attach_crafting()
 
+    def on_client_loaded(self, args):
+        # 晚加载可能错过一次性的 ready 广播。玩家进服时主包已完成初始化，
+        # 此时才使用它的公开兜底入口，正常加载和每刻更新都不需要主动导入。
+        if self.extension is not None:
+            return
+        try:
+            package = serverApi.ImportModule("arrisFarmersDelightScripts.Api.ExtensionApi")
+            ext = package.getExtensionApi("server") if package else None
+        except Exception:
+            return
+        self.on_farmers_delight_ready({"extension": ext})
+
     def attach_crafting(self):
         if self.detach_crafting is None:
             self.detach_crafting = ImmersiveCraft.install(serverApi, self.seasonings)
@@ -2312,7 +2317,7 @@ class BarbequesDelightBlockService(object):
             self._use_stove(args, args.get("entityId"), "ret")
             return
         item_dict = args.get("itemDict") or {}
-        item_name = item_dict.get("newItemName", "")
+        item_name = item_name_of(item_dict)
         player_id = args.get("entityId")
         dimension = args.get("dimensionId")
         pos = (args.get("x"), args.get("y"), args.get("z"))
@@ -2337,17 +2342,8 @@ class BarbequesDelightBlockService(object):
                 block_name == self.cutting_board.BLOCK_NAME and
                 item_name in SEASONING_BY_ITEM):
             args["ret"] = True
-            self.hits.remember(
-                player_id,
-                dimension,
-                pos,
-                (
-                    float(args.get("clickX", 0.5)),
-                    float(args.get("clickY", 0.9)),
-                    float(args.get("clickZ", 0.5)),
-                ),
-                args.get("face"),
-            )
+            # 潜行时只有物品使用事件。两条入口共用调味冷却和延迟复核。
+            self.cutting_board.interact(player_id, dimension, pos, self._event_hit(args), item_name)
             return
 
         if (
@@ -2395,8 +2391,7 @@ class BarbequesDelightBlockService(object):
             player_id = args["playerId"]
             dimension = args["dimensionId"]
             pos = (args["x"], args["y"], args["z"])
-            hit = self.hits.take(player_id, dimension, pos)
-            self.cutting_board.interact(player_id, dimension, pos, hit)
+            self.cutting_board.interact(player_id, dimension, pos, self._event_hit(args))
             return
         if block_name not in FUNCTION_BLOCKS:
             return
@@ -2561,7 +2556,7 @@ class BarbequesDelightBlockService(object):
         """潜行时可能只有物品事件。两条入口只接管普通架点炉灶顶面。"""
         if args.get(cancel_key) or args.get("face") != 1:
             return
-        item_name = (args.get("itemDict") or {}).get("newItemName")
+        item_name = item_name_of(args.get("itemDict"))
         if item_name and item_name != GRILL:
             return
         dimension = args.get("dimensionId")
@@ -2784,6 +2779,7 @@ class BarbequesDelightServerSystem(ServerSystem):
     READY = ("arrisFarmersDelight", "ExtensionApi", "ServerExtensionApiReady")
 
     GAMEPLAY_EVENTS = (
+        ("ClientLoadAddonsFinishServerEvent", "on_client_loaded"),
         ("ServerItemUseOnEvent", "on_item_use_on"),
         ("ServerBlockUseEvent", "on_block_use"),
         ("ServerPlaceBlockEntityEvent", "on_place"),

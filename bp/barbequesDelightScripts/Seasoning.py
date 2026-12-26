@@ -13,6 +13,13 @@ except NameError:
     STRING_TYPES = (str,)
 
 
+def item_name_of(stack):
+    """工作台与背包可能同时返回新版物品名和旧版别名。"""
+    if not stack:
+        return ""
+    return stack.get("newItemName") or stack.get("itemName") or ""
+
+
 def unwrap_nbt_value(value):
     """只在附属自有字段的读取边界解开网易 NBT 类型包装。"""
     if isinstance(value, dict) and "__value__" in value:
@@ -175,7 +182,7 @@ class CompositeRecipe(object):
         remaining = list(self.fixed_items)
         snapshots = []
         for stack in stacks:
-            item_name = stack.get("newItemName", "") if stack else ""
+            item_name = item_name_of(stack)
             item_count = int(stack.get("count", 0)) if stack else 0
             if not item_name or item_name == "minecraft:air" or item_count <= 0:
                 continue

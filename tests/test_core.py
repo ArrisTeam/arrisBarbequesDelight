@@ -7,8 +7,12 @@ import sys, json, glob, os
 import bdtest
 
 bdtest.setup()
+from arrisFarmersDelightScripts.Api import ExtensionApi
 from arrisFarmersDelightScripts.Api.ExtensionApi import getExtensionApi, Devices, Events
 from arrisFarmersDelightScripts.Shared.Rules.HandsOn import ItemData
+# 使用前置实测的背包物品格式，覆盖空字段、旧版别名和显示属性。
+sys.path.append(bdtest.dependency('BD_FD_DIR', 'arrisFarmersDelight', 'tests', 'engineitem.py'))
+from engineitem import read as engine_item
 
 def mock(name):
     obj = sys.modules[name] = ModuleType(name)
@@ -243,6 +247,42 @@ def item(name,n=1,**kw):
     return dict(count=n,newItemName=name,newAuxValue=0,**kw)
 
 
+def check_late_load():
+    joined = ('Minecraft', 'Engine', 'ClientLoadAddonsFinishServerEvent')
+    late = b.BarbequesDelightServerSystem('bd', 'late')
+    imports = []
+    def importer(name):
+        if name == ExtensionApi.__name__:
+            imports.append(name)
+            if len(imports) == 1:
+                raise ImportError(name)
+            return ExtensionApi
+        return None
+    w.reset_stove()
+    b.serverApi.ImportModule = importer
+    try:
+        late.Update()
+        system.listeners[joined][1]({})
+        assert not imports
+        notify = late.listeners[joined][1]
+        notify({})
+        assert not late.service.extension
+        assert not late.service.heat_sources.is_heated(2, p, b.GRILL)
+        notify({})
+        assert late.service.extension is ext and late.service.cutting_board.view
+        assert late.service.heat_sources.is_heated(2, p, b.GRILL)
+        notify({})
+        late.listeners[ready][1]({'extension': ext})
+        assert len(imports) == 2 and count[31:] == count[:31]
+    finally:
+        late.Destroy()
+        del b.serverApi.ImportModule
+
+
+check_late_load()
+print('OK missed ready, missing API, join recovery and repeated notifications')
+
+
 def check_stove():
     use_item, use_block = 'ServerItemUseOnEvent', 'ServerBlockUseEvent'
     for first, second in ((use_item, use_block), (use_block, use_item)):
@@ -414,6 +454,37 @@ def load(n,wear,raw=False):
     return deepcopy(w.data)
 def use():
     s.on_block_use(dict(playerId='x',blockName='arris:cutting_board',dimensionId=2,x=1,y=21,z=-2))
+
+
+def check_board_events():
+    for sequence in ('item', 'item block', 'block item', 'item item'):
+        before = load(4, 6)
+        w.hand = engine_item(w.hand)
+        for event in sequence.split():
+            if event == 'block':
+                use()
+            else:
+                args = w.click('ServerItemUseOnEvent', blockName='arris:cutting_board', y=21,
+                               clickX=0.25, clickY=0.125, clickZ=0.75)
+                assert args['ret']
+        assert w.data == before and w.hand['durability'] == 6
+        w.drain()
+        assert b.ItemStack(w.data['cuttingDict']).seasoning() == 'PEPPER'
+        assert w.hand['durability'] == 2
+        particles = [data for name, data in w.events if 'Particle' in name]
+        assert len(particles) == 1
+        if sequence.startswith('item'):
+            assert particles[0]['pos'] == (1.25, 21.125, -1.25)
+    before = load(4, 6)
+    w.click('ServerItemUseOnEvent', blockName='arris:cutting_board', y=21,
+            itemDict=item('barbequesdelight:cumin_powder'))
+    w.drain()
+    assert w.data == before and w.hand['durability'] == 6 and not w.events
+
+
+check_board_events()
+print('OK board seasoning with item event alone, both event orders and stale hand')
+
 for n,k in [(1,1),(4,6),(64,64)]:
     start=load(n,k)
     use()
@@ -476,6 +547,66 @@ for out,recipe in b.COMPOSITE_RECIPES.items():
     assert w.inv.get(2)==(item('minecraft:bowl',2) if out.endswith('bibimbap') else None)
     assert len(w.inv)==2+int(out.endswith('bibimbap'))
 print('OK 3 composite crafts x2 with data, no extra sticks or bowls')
+
+
+def check_engine_stacks():
+    tomato = engine_item(item('arris:tomato', 3, enchantData=[(1, 1), (2, 1)]))
+    stored = b.ItemStack(ItemData.stored(tomato, 2))
+    tomato['enchantData'].reverse()
+    assert stored.same_item_and_tags(b.ItemStack(tomato))
+    for key, value in (('extraId', 'unique'), ('durability', 1), ('customTips', 'named'),
+                       ('userData', {b.SEASONING_KEY: 'CUMIN'}), ('canPlaceOn', ['stone']),
+                       ('enchantData', [(1, 2)]), ('newAuxValue', 1), ('unknown', 123)):
+        assert not stored.same_item_and_tags(b.ItemStack(dict(tomato, **{key: value}))), key
+
+    w.__init__()
+    out = 'barbequesdelight:bibimbap'
+    inputs = b.COMPOSITE_RECIPES[out].fixed_items + (ent.stack.name,) * 3
+    w.ui = {i+1: engine_item(item(name)) for i, name in enumerate(inputs)}
+    w.ui[1] = dict(itemName='arris:cooked_rice', auxValue=0, count=1)
+    # 站点预览保留变体，农夫乐事返还接口看到基础成品名，两种名称字段一致。
+    binding = {'service': s.seasonings}
+    preview = b.ImmersiveCraft._product(lambda cells, base: base, lambda cells: cells, binding)
+    settle = b.ImmersiveCraft._settlement(lambda station, player, cells, result: result, binding)
+    cells = [w.ui[i] for i in sorted(w.ui)]
+    made = preview(cells, dict(itemName=out, count=1))
+    base = settle(None, 'x', cells, made)
+    assert made['newItemName'] == made['itemName'] == out + '_fast'
+    assert base['newItemName'] == base['itemName'] == out
+
+    w.inv = {i: engine_item(item('minecraft:stone', 64)) for i in range(3, 36)}
+    w.inv[1] = engine_item(item('minecraft:stick', 61))
+    w.inv[2] = engine_item(item('minecraft:bowl', 63, extraId='special'))
+    before = deepcopy((w.inv, w.ui))
+    args = dict(playerId='x', itemDict=engine_item(item(out)), screenContainerType=1)
+    s.on_craft_output(args)
+    assert args['cancel'] and (w.inv, w.ui) == before
+    w.inv[2]['extraId'] = ''
+    del args['cancel']
+    s.on_craft_output(args)
+    assert args['cancel'] and not any(w.ui.values())
+    assert w.inv[0]['newItemName'] == w.inv[0]['itemName'] == out + '_fast'
+    assert w.inv[1]['count'] == w.inv[2]['count'] == 64
+
+    # 背包没有空格，已有的同味料理、木棍与碗都够叠。比较不应改写原 NBT。
+    w.ui = before[1]
+    w.inv[1]['count'], w.inv[2]['count'] = 61, 63
+    tags = w.inv[0]['userData']
+    for key, kind in ((b.SKEWERS_KEY, 9), (b.DATA_VERSION_KEY, 3)):
+        tags[key] = {'__type__': kind, '__value__': tags[key]}
+    original = deepcopy(tags)
+    del args['cancel']
+    s.on_craft_output(args)
+    assert args['cancel'] and not any(w.ui.values())
+    assert w.inv[0]['count'] == 2 and w.inv[0]['userData'] == original
+    assert w.inv[1]['count'] == w.inv[2]['count'] == 64
+    a = item('minecraft:stick', userData={'foreign': {'__type__': 1, '__value__': 1}})
+    other = item('minecraft:stick', userData={'foreign': {'__type__': 3, '__value__': 1}})
+    assert not b.PlayerSlotTransaction.same(a, other)
+
+
+check_engine_stacks()
+print('OK full engine stacks, FD item data, one free slot, tagged remainder rejection')
 s.on_tick({"blockName": "arris:cooking_pot"})
 from barbequesDelightScripts.Seasoning import RAW_SKEWERS
 for skewer in RAW_SKEWERS+b.GRILLED_SKEWERS:
