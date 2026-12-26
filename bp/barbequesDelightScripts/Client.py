@@ -18,9 +18,15 @@ print("[BD_ITEM_TEST] client module loaded")
 def PlayBarbequesDelightSound(args):
     if args.get("dimensionId") != compFactory.CreateGame(levelId).GetCurrentDimension():
         return
-    compFactory.CreateCustomAudio(levelId).PlayCustomMusic(
-        args["soundName"], args["pos"], 1, 1, False, None
-    )
+    audio = compFactory.CreateCustomAudio(levelId)
+    pos = tuple(args["pos"])
+    name = args["soundName"]
+    # 农夫乐事 1.0.7 的滋滋声采样自带 20 倍音量。
+    sizzle = name == "ambient.skillet.sizzle"
+    result = audio.PlayCustomMusic(name, pos, 0.05 if sizzle else 1.0, 1.0, False, None)
+    if sizzle and result in ("-4", -4):
+        # 仅在音效播放失败时补一声原版营火，距离过远等正常跳过不重播。
+        audio.PlayCustomMusic("block.campfire.crackle", pos, 0.7, 1.0, False, None)
 
 
 class GrillDisplayPose(object):
@@ -226,16 +232,11 @@ class BasinDisplayPose(LayeredStorageDisplayPose):
 
 
 class GrillParticlePlayer(object):
-    """用主包现有蒸汽和烟雾粒子，复现 Java 烤架每秒的平均粒子数量。"""
+    """架面和有串的槽位各发一缕烟，等翻面、烤熟或烤焦的槽位单独加浓。"""
 
     VIEW_DISTANCE_SQUARED = 2304
-    STEAM_COUNT = 4
     NORMAL_SMOKE_BURSTS = 1
     THICK_SMOKE_BURSTS = 6
-
-    @staticmethod
-    def _create(name, pos):
-        compFactory.CreateParticleSystem(None).Create(name, pos)
 
     @staticmethod
     def _steam_position(center):
@@ -270,11 +271,10 @@ class GrillParticlePlayer(object):
         if dx * dx + dy * dy + dz * dz > cls.VIEW_DISTANCE_SQUARED:
             return
 
-        for unused in range(cls.STEAM_COUNT):
-            cls._create("barbequesdelight:grill_steam", cls._steam_position(particle_pos))
+        particles = compFactory.CreateParticleSystem(None)
+        particles.Create("barbequesdelight:grill_steam", cls._steam_position(particle_pos))
 
-        # 主包炉灶烟雾每个发射器约五团烟；普通槽一个、浓烟槽六个，
-        # 分别逼近 Java 原版每槽每秒约四团和三十二团的数量。
+        # 每个发射器在一秒内分散发烟，两个槽的浓淡由各自的烤制进度决定。
         for smoke_slot in data.get("smoke_slots", ()):
             thick = bool(smoke_slot[3])
             bursts = (
@@ -283,7 +283,7 @@ class GrillParticlePlayer(object):
                 cls.NORMAL_SMOKE_BURSTS
             )
             for unused in range(bursts):
-                cls._create(
+                particles.Create(
                     "barbequesdelight:grill_steam",
                     cls._smoke_position(smoke_slot)
                 )

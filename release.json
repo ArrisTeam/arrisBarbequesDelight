@@ -6,7 +6,8 @@
   ],
   "versionFile": "barbequesDelightScripts/modMain.py",
   "vanillaTextures": [
-    "textures/blocks/stripped_oak_log"
+    "textures/blocks/stripped_oak_log",
+    "textures/particle/particles"
   ],
   "testFunctions": [
     "gear",

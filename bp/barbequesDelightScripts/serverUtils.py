@@ -35,11 +35,6 @@ def BarbequesDelightItemTestLog(message):
         print("[BD_ITEM_TEST] <log message error>")
 
 
-def PosHash(pos):
-    x, y, z = int(pos[0]), int(pos[1]), int(pos[2])
-    return (x * 73856093 ^ y * 19349663 ^ z * 83492791) & 0x7FFFFFFF
-
-
 def FromAngleGetBlockAux(x1, y1, x2, y2):
     dx = x2 - x1
     dy = y2 - y1

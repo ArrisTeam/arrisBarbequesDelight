@@ -15,7 +15,6 @@ from .serverUtils import (
     BroadcastClientEvent,
     FromAngleGetBlockAux,
     GetDisplayEntityCarriedItemType,
-    PosHash,
     SafeSetOneTipMessage,
     SetPlayerUsedCD,
     ToAllPlayerPlaySound,
@@ -602,6 +601,7 @@ class GrillState(object):
     KEY = "barbequesdelight_grill_v1"
     DISPLAY_LAYOUT_KEY = "display_layout_version"
     CAMPFIRE_VISUAL_VERSION_KEY = "campfire_visual_version"
+    FEEDBACK_INTERVAL = 20
 
     def __init__(self, block_entity_data):
         self.block_entity_data = block_entity_data
@@ -630,6 +630,18 @@ class GrillState(object):
 
     def entry(self, index):
         return GrillEntry(self.raw["entries"][index])
+
+    def feedback_due(self, heated):
+        """两槽共用一个节拍，开始加热立即播放。固定白天、改时间都不影响烤架。"""
+        if not heated:
+            self.reset_feedback()
+            return False
+        elapsed = self.raw.get("feedback_ticks", 0)
+        self.raw["feedback_ticks"] = (elapsed + 1) % self.FEEDBACK_INTERVAL
+        return elapsed == 0
+
+    def reset_feedback(self):
+        return self.raw.pop("feedback_ticks", None) is not None
 
     @property
     def campfire_display(self):
@@ -2163,18 +2175,17 @@ class GrillRuntime(object):
             self.display_service.GRILL_LAYOUT_VERSION
         )
         if all(state.entry(index).is_empty() for index in range(2)):
-            if refresh_layout or refresh_campfire:
+            if state.reset_feedback() or refresh_layout or refresh_campfire:
                 state.display_layout_version = self.display_service.GRILL_LAYOUT_VERSION
                 state.save()
             return
         heated = self.heat_sources.is_heated(dimension, pos, block_name)
-        has_food = False
-        particle_slots = []
+        feedback = state.feedback_due(heated)
+        smoke_slots = []
         for index in range(2):
             entry = state.entry(index)
             if entry.is_empty():
                 continue
-            has_food = True
             if entry.display is None or refresh_layout:
                 self.display_service.sync_grill(state, index, dimension, pos, aux)
             tick_result = entry.tick(heated)
@@ -2185,26 +2196,18 @@ class GrillRuntime(object):
                 self.display_service.sync_grill(state, index, dimension, pos, aux)
             if tick_result & GrillEntry.TICK_FLIP_READY:
                 self._show_flip_tip(entry.player_id)
-            particle_slots.append((index, entry.smoking()))
+            if feedback:
+                slot_pos = self.display_service.grill_slot_position(index, pos, aux, 1.0)
+                smoke_slots.append(slot_pos + (entry.smoking(),))
         if refresh_layout:
             state.display_layout_version = self.display_service.GRILL_LAYOUT_VERSION
         state.save()
-        if not heated or not has_food:
-            return
-        world_time = compFactory.CreateTime(levelId).GetTime()
-        phase = world_time + PosHash(pos)
-        if phase % 20 == 0:
-            ToAllPlayerPlaySound(dimension, pos, "ambient.skillet.sizzle")
-        if phase % 20 == 0:
-            smoke_slots = []
-            for index, thick in particle_slots:
-                slot_pos = self.display_service.grill_slot_position(
-                    index, pos, aux, 1.0
-                )
-                smoke_slots.append(slot_pos + (thick,))
+        if smoke_slots:
+            center = (pos[0] + 0.5, pos[1] + 1.0, pos[2] + 0.5)
+            ToAllPlayerPlaySound(dimension, center, "ambient.skillet.sizzle")
             BroadcastClientEvent("PlayBarbequesDelightGrillParticle", {
                 "dimension": dimension,
-                "pos": (pos[0] + 0.5, pos[1] + 1.0, pos[2] + 0.5),
+                "pos": center,
                 "smoke_slots": smoke_slots,
             })
 

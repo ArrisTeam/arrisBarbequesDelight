@@ -121,6 +121,20 @@ class StoveWorld(World):
     def GetPos(self):
         return (1.5, 20, -5)
 
+    def GetTime(self):
+        return 6000  # 固定白天，烤串进度仍然每刻更新。
+
+    def GetCurrentDimension(self):
+        return self.dim
+
+    def PlayCustomMusic(self, name, pos, volume, pitch, loop, entity):
+        assert isinstance(pos, tuple) and volume > 0 and pitch > 0 and not loop
+        self.sounds.append((name, pos))
+        return getattr(self, 'audio_result', 'sound-id')
+
+    def Create(self, name, pos):
+        self.particles.append((name, pos))
+
     def GetGameRulesInfoServer(self):
         return {'option_info': {'experimental_holiday': self.holiday}}
 
@@ -161,6 +175,8 @@ for side in ('server','client'):
     api.GetEngineNamespace=lambda:'Minecraft'
     api.GetEngineSystemName=lambda:'Engine'
     api.GetLevelId=lambda:1
+    if side == 'client':
+        api.GetLocalPlayerId=lambda:'x'
 import arrisFarmersDelightScripts.Server.Helpers
 e=mock('arrisFarmersDelightScripts.Server.Helpers.Engine')
 e.compFactory=w
@@ -310,6 +326,84 @@ def check_stove():
 
 check_stove()
 print('OK stove placement, event order, survival/creative, rotation, failures, FD heat changes')
+
+
+def check_grill_feedback(block):
+    w.reset_stove()
+    w.above = block
+    args = dict(blockName=block, dimension=2, posX=1, posY=21, posZ=-2)
+    s.on_place(args)
+    s.on_tick(args)
+    assert not w.events
+    state = b.GrillState(w.data)
+    for i in (0, 1):
+        entry = state.entry(i)
+        entry.stack = b.ItemStack(item('barbequesdelight:raw_beef_skewer'))
+        entry.duration = 320
+        entry.time = i * 140
+        entry.display = 'display-%d' % i
+    state.save()
+    ticks = []
+    for tick in range(1, 42):
+        before = len(w.events)
+        s.on_tick(args)
+        if len(w.events) != before:
+            ticks.append(tick)
+    assert ticks == [1, 21, 41], ticks
+    assert b.GrillState(w.data).entry(0).time == 41
+    smoke = [v for event, v in w.events if event == 'PlayBarbequesDelightGrillParticle']
+    assert len(smoke) == 3
+    assert all(len(message['smoke_slots']) == 2 for message in smoke)
+    assert smoke[0]['smoke_slots'][0][:3] != smoke[0]['smoke_slots'][1][:3]
+    assert [slot[3] for slot in smoke[0]['smoke_slots']] == [False, False]
+    assert [slot[3] for slot in smoke[1]['smoke_slots']] == [False, True]
+
+    # 模拟网络传输，再走客户端实际注册的监听器。
+    viewer = c.BarbequesDelightClientSystem('bd', 'c')
+    for dim in (2, 1):
+        w.dim = dim
+        w.sounds, w.particles = [], []
+        for event, payload in json.loads(json.dumps(w.events)):
+            viewer.listeners[c.MOD_NAMESPACE, c.SERVER_SYSTEM_NAME, event][1](payload)
+        if dim == 2:
+            assert w.sounds == [('ambient.skillet.sizzle', (1.5, 22.0, -1.5))] * 3, w.sounds
+            assert len(w.particles) == 3 + 8 + 8  # 架面 + 两个普通槽；第二槽转为浓烟后多 5 缕。
+            assert all(name == 'barbequesdelight:grill_steam' and pos[1] >= 22.0
+                       for name, pos in w.particles)
+            viewer.on_grill_particle(dict(smoke[0], pos=(1000, 22, 1000)))
+            assert len(w.particles) == 19
+        else:
+            assert not w.sounds and not w.particles
+    viewer.Destroy()
+    w.dim = 2
+    w.events = []
+    if block == b.GRILL:
+        w.block = 'arris:stove_extinguish'
+        for _ in range(21):
+            s.on_tick(args)
+        assert not w.events
+        w.block = 'arris:stove'
+        s.on_tick(args)
+        assert w.events
+    state = b.GrillState(w.data)
+    for i in (0, 1):
+        state.entry(i).stack = b.ItemStack()
+    state.save()
+    w.events = []
+    for _ in range(21):
+        s.on_tick(args)
+    assert not w.events
+
+
+for grill_block in (b.GRILL, b.GRILL_LIT):
+    check_grill_feedback(grill_block)
+for code, names in (('-4', ['ambient.skillet.sizzle', 'block.campfire.crackle']),
+                    ('-6', ['ambient.skillet.sizzle'])):
+    w.audio_result, w.sounds = code, []
+    c.PlayBarbequesDelightSound(dict(soundName='ambient.skillet.sizzle', dimensionId=2, pos=p))
+    assert [name for name, pos in w.sounds] == names
+del w.audio_result
+print('OK grill smoke and sizzle at frozen daytime, two slots, heat loss, empty grill, dimension')
 
 
 def load(n,wear,raw=False):

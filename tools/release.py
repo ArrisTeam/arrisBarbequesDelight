@@ -72,6 +72,11 @@ def inspect():
             paths = icon["textures"]
             for path in paths if isinstance(paths, list) else [paths]:
                 require(path in config["vanillaTextures"] or (rp / (path + ".png")).is_file(), path)
+    for f in (rp / "particles").rglob("*.json"):
+        desc = read(f)["particle_effect"]["description"]
+        path = desc["basic_render_parameters"]["texture"]
+        require(path in config["vanillaTextures"] or (rp / (path + ".png")).is_file(),
+                f"{desc['identifier']} 缺少粒子贴图 {path}")
     qa = list((ROOT / "tests" / "fdqa").glob("*.mcfunction"))
     require({p.stem for p in qa} == set(config["testFunctions"]), "测试指令清单不匹配")
     for f in qa:
