@@ -2246,6 +2246,8 @@ class GrillRuntime(object):
 class BarbequesDelightBlockService(object):
     """集中编排三个功能方块的事件生命周期，框架入口只做参数适配。"""
 
+    STOVES = frozenset(("arris:stove", "arris:stove_extinguish"))
+
     def __init__(self):
         self.hits = HitCache()
         self.displays = DisplayService()
@@ -2303,6 +2305,9 @@ class BarbequesDelightBlockService(object):
 
     def on_item_use_on(self, args):
         block_name = args.get("blockName")
+        if block_name in self.STOVES:
+            self._use_stove(args, args.get("entityId"), "ret")
+            return
         item_dict = args.get("itemDict") or {}
         item_name = item_dict.get("newItemName", "")
         player_id = args.get("entityId")
@@ -2366,6 +2371,9 @@ class BarbequesDelightBlockService(object):
 
     def on_block_use(self, args):
         block_name = args.get("blockName")
+        if block_name in self.STOVES:
+            self._use_stove(args, args.get("playerId"), "cancel")
+            return
         if block_name not in FUNCTION_BLOCKS and block_name != self.cutting_board.BLOCK_NAME:
             return
         BarbequesDelightItemTestLog(
@@ -2545,6 +2553,81 @@ class BarbequesDelightBlockService(object):
 
     def on_inventory_changed(self, args):
         self.migration.on_inventory_changed(args)
+
+    def _use_stove(self, args, player_id, cancel_key):
+        """潜行时可能只有物品事件。两条入口只接管普通架点炉灶顶面。"""
+        if args.get(cancel_key) or args.get("face") != 1:
+            return
+        item_name = (args.get("itemDict") or {}).get("newItemName")
+        if item_name and item_name != GRILL:
+            return
+        dimension = args.get("dimensionId")
+        pos = (args.get("x"), args.get("y"), args.get("z"))
+        if player_id is None or dimension is None or None in pos:
+            return
+        inventory = PlayerInventory(player_id)
+        held = inventory.carried()
+        if held.name != GRILL or held.is_empty():
+            # 另一条事件可能已经用完了最后一个架子。
+            if item_name == GRILL:
+                args[cancel_key] = True
+            return
+        args[cancel_key] = True
+        if SetPlayerUsedCD(player_id):
+            return
+        result = self._place_grill_above_stove(inventory, held, dimension, pos, args["blockName"])
+        event = "item_use_on" if cancel_key == "ret" else "block_use"
+        BarbequesDelightItemTestLog(
+            "stove_grill event={} dim={} pos={} result={}".format(event, dimension, pos, result))
+
+    def _place_grill_above_stove(self, inventory, held, dimension, pos, stove):
+        player_id = inventory.player_id
+        mode = compFactory.CreateGame(levelId).GetPlayerGameType(player_id)
+        if mode not in (0, 1) or compFactory.CreateDimension(player_id).GetEntityDimensionId() != dimension:
+            return "invalid_player"
+        target = (pos[0], pos[1] + 1, pos[2])
+        info = compFactory.CreateBlockInfo(levelId)
+        if (info.GetBlockNew(pos, dimension) or {}).get("name") != stove:
+            return "stove_changed"
+        if (info.GetBlockNew(target, dimension) or {}).get("name") != "minecraft:air":
+            return "occupied"
+        if not info.MayPlace(GRILL, target, 1, dimension):
+            return "cannot_place"
+
+        # 朝向玩家。假日实验玩法下 direction 0..3 对应的 aux 是 0/4/8/12。
+        rot = compFactory.CreateRot(player_id).GetRot()
+        if not rot:
+            return "no_rotation"
+        direction = (int((rot[1] + 45) // 90) + 2) % 4
+        aux = next(raw for raw, facing in DetectionExperimentalHoliday().items() if facing == direction)
+        # keep 模式只填空气。炉灶和它的方块实体始终由前置管理。
+        if not info.SetBlockNew(target, {"name": GRILL, "aux": aux}, 2, dimension):
+            return "write_failed"
+        if (info.GetBlockNew(target, dimension) or {}).get("name") != GRILL:
+            return "grill_missing"
+        if mode == 0 and not self._spend_grill(inventory, held):
+            # 扣物失败时只撤回刚放的空架，不产生掉落，也不覆盖后来换上的方块。
+            if (info.GetBlockNew(target, dimension) or {}).get("name") == GRILL:
+                if not info.SetBlockNew(target, {"name": "minecraft:air"}, 0, dimension):
+                    return "rollback_failed"
+            return "hand_changed"
+        ToAllPlayerPlaySound(dimension, target, "block.lantern.place")
+        return "placed"
+
+    @staticmethod
+    def _spend_grill(inventory, held):
+        if not PlayerSlotTransaction.same(inventory.carried().raw, held.raw):
+            return False
+        remaining = held.clone(held.count - 1)
+        try:
+            inventory.set_carried(remaining)
+        except Exception as error:
+            # 引擎写入报错也可能已经改了槽位，以回读的数量为准。
+            BarbequesDelightItemTestLog("stove_grill hand_write_error={!r}".format(error))
+        current = inventory.carried()
+        if remaining.is_empty():
+            return current.is_empty()
+        return current.name == GRILL and current.count == remaining.count
 
     def _place_grill_on_campfire(self, player_id, dimension, pos):
         player_pos = compFactory.CreatePos(player_id).GetPos()

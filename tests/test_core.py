@@ -91,7 +91,67 @@ class World(object):
         if name.startswith('Create'):return lambda *a:self
         raise AttributeError(name)
 
-w=World()
+
+class StoveWorld(World):
+    """只允许写炉灶正上方的一格。只有原版营火可以原地换成带火的架子。"""
+    base = (1, 20, -2)
+    target = (1, 21, -2)
+
+    def reset_stove(self, stove='arris:stove', count=2):
+        World.__init__(self)
+        self.block = stove
+        self.above = 'minecraft:air'
+        self.hand = item(b.GRILL, count, userData={'label': 'test'})
+        self.on_place = None
+        self.may_place = True
+        self.write_ok = True
+        self.writes = []
+        self.yaw = 0
+        self.holiday = False
+
+    def GetBlockNew(self, pos, dim):
+        if pos == self.target and hasattr(self, 'above'):
+            assert dim == self.dim
+            return {'name': self.above} if self.above else None
+        return World.GetBlockNew(self, pos, dim)
+
+    def GetRot(self):
+        return (0, self.yaw)
+
+    def GetPos(self):
+        return (1.5, 20, -5)
+
+    def GetGameRulesInfoServer(self):
+        return {'option_info': {'experimental_holiday': self.holiday}}
+
+    def MayPlace(self, name, pos, face, dim):
+        assert (name, pos, face, dim) == (b.GRILL, self.target, 1, self.dim)
+        return self.may_place
+
+    def SetBlockNew(self, pos, block, handling, dim):
+        if pos == self.base:
+            assert self.block == 'minecraft:campfire' and block['name'] == b.GRILL_LIT
+            self.block = block['name']
+            return True
+        assert (pos, dim) == (self.target, self.dim)
+        self.writes.append((block, handling))
+        if not self.write_ok or (handling == 2 and self.above != 'minecraft:air'):
+            return False
+        self.above = block['name']
+        if self.above == b.GRILL and self.on_place:
+            self.on_place()
+        return True
+
+    def click(self, event, **changes):
+        args = dict(blockName=self.block, dimensionId=2, x=1, y=20, z=-2, face=1,
+                    itemDict=deepcopy(self.hand))
+        args['entityId' if event == 'ServerItemUseOnEvent' else 'playerId'] = 'x'
+        args.update(changes)
+        system.listeners['Minecraft', 'Engine', event][1](args)
+        return args
+
+
+w=StoveWorld()
 mock('mod')
 for side in ('server','client'):
     mock('mod.'+side)
@@ -165,6 +225,93 @@ print('OK lifecycle/repeated ready, %s item returns, FD heat incl. deferred regi
 
 def item(name,n=1,**kw):
     return dict(count=n,newItemName=name,newAuxValue=0,**kw)
+
+
+def check_stove():
+    use_item, use_block = 'ServerItemUseOnEvent', 'ServerBlockUseEvent'
+    for first, second in ((use_item, use_block), (use_block, use_item)):
+        for stove in ('arris:stove', 'arris:stove_extinguish'):
+            w.reset_stove(stove)
+            before = deepcopy(w.hand)
+            a = w.click(first)
+            assert a.get('ret' if first == use_item else 'cancel'), first
+            assert w.block == stove and w.above == b.GRILL
+            assert w.hand == dict(before, count=1) and len(w.writes) == 1
+            assert heat() == (stove == 'arris:stove')
+            a = w.click(second, itemDict=before)
+            assert a.get('ret' if second == use_item else 'cancel')
+            w.drain()
+            w.click(first)
+            assert w.hand['count'] == 1 and len(w.writes) == 1
+            w.block = 'arris:stove_extinguish'
+            assert not heat()
+            w.block = 'arris:stove'
+            assert heat()
+
+    for yaw, aux in ((0, 2), (90, 3), (180, 0), (-90, 1)):
+        for holiday in (False, True):
+            w.reset_stove(count=1)
+            w.yaw, w.holiday = yaw, holiday
+            w.click(use_block, itemDict=None)
+            assert w.hand is None
+            assert w.writes == [({'name': b.GRILL, 'aux': aux * (4 if holiday else 1)}, 2)]
+
+    w.reset_stove()
+    w.creative = True
+    w.click(use_item)
+    assert w.above == b.GRILL and w.hand['count'] == 2
+
+    w.reset_stove(count=1)
+    last = deepcopy(w.hand)
+    w.click(use_block)
+    assert w.click(use_item, itemDict=last)['ret']
+    assert w.hand is None and len(w.writes) == 1 and len(w.events) == 1
+
+    for key, value in (('above', 'minecraft:stone'), ('above', 'minecraft:water'),
+                       ('above', None), ('dim', 1), ('block', 'minecraft:air'),
+                       ('may_place', False), ('write_ok', False), ('fail', True)):
+        w.reset_stove()
+        setattr(w, key, value)
+        before = deepcopy((w.block, w.above, w.hand))
+        w.click(use_item, blockName='arris:stove')
+        assert (w.block, w.above, w.hand) == before and not w.events, key
+        if key == 'fail':
+            assert w.writes[-1] == ({'name': 'minecraft:air'}, 0)
+
+    # 放置触发的同步回调换手、改方块时，不扣新物品，不删别的方块。
+    w.reset_stove()
+    w.on_place = lambda: setattr(w, 'hand', item('minecraft:stick'))
+    w.click(use_block)
+    assert w.hand == item('minecraft:stick') and w.above == 'minecraft:air' and not w.events
+    w.reset_stove()
+    w.on_place = lambda: setattr(w, 'above', 'minecraft:stone')
+    w.click(use_item)
+    assert w.above == 'minecraft:stone' and w.hand['count'] == 2 and not w.events
+
+    for event in (use_item, use_block):
+        w.reset_stove()
+        w.click(event, **{'ret' if event == use_item else 'cancel': True})
+        for face in (0, 2, 3, 4, 5, None):
+            a = w.click(event, face=face)
+            assert 'cancel' not in a and 'ret' not in a
+        for hand in (None, item('minecraft:iron_shovel'), item('minecraft:flint_and_steel'),
+                     item('minecraft:beef'), item(b.GRILL_LIT)):
+            w.hand = hand
+            a = w.click(event)
+            assert 'cancel' not in a and 'ret' not in a and w.hand == hand
+        w.click(event, itemDict=item(b.GRILL))
+        assert not w.writes and not w.attrs and w.hand == item(b.GRILL_LIT)
+
+    w.reset_stove('minecraft:campfire')
+    assert w.click(use_item)['ret']
+    w.drain()
+    assert w.block == b.GRILL_LIT and w.above == 'minecraft:air' and w.hand['count'] == 1
+
+
+check_stove()
+print('OK stove placement, event order, survival/creative, rotation, failures, FD heat changes')
+
+
 def load(n,wear,raw=False):
     w.__init__()
     name='barbequesdelight:'+('raw' if raw else 'grilled')+'_beef_skewer'
